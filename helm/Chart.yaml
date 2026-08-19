@@ -2,7 +2,7 @@
 apiVersion: v2
 name: namespace
 type: application
-version: &version 1.0.0-alpha.6 # SemVer 2.0.0, must start with a digit (no leading "v")
+version: &version 1.0.0 # SemVer 2.0.0, must start with a digit (no leading "v")
 appVersion: *version
 
 description: |
