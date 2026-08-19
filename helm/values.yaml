@@ -53,7 +53,7 @@ secrets:
     target: # Optional
       type: "Opaque"
       creationPolicy: "Owner"
-      deletionPolicy: "Owner"
+      deletionPolicy: "Retain" # Delete | Retain | Merge - default is Retain
     remoteRef: # Optional
       conversionStrategy: "Default"
       decodingStrategy: "None"
