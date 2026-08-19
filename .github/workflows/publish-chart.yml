@@ -5,6 +5,7 @@ on:
   push:
     tags:
       - "v*.*.*"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,6 +25,7 @@ jobs:
           version: "v3.16.1"
 
       - name: Reconcile chart version with tag
+        if: github.event_name == 'push'
         run: |
           set -euo pipefail
           CHART_VERSION="$(grep -m1 '^version:' helm/Chart.yaml | awk '{print $2}')"
