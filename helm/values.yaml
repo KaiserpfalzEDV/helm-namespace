@@ -11,7 +11,7 @@ global:
     target: # Optional
       type: "Opaque"
       creationPolicy: "Owner"
-      deletionPolicy: "Owner"
+      deletionPolicy: "Retain" # Delete | Retain | Merge - default is Retain
     remoteRef: # Optional
       conversionStrategy: "Default"
       decodingStrategy: "None"
@@ -42,28 +42,28 @@ podSecurity:
     level: "baseline" # <privileged|baseline|restricted> - default is baseline
     version: "latest" # Optional - default is latest
 
-secrets:
-  - name: "" # Name of the secret to be created
-    labels: {} # Optional
-    annotations: {} # Optional
-    secretStoreRef: # Optional if set on the global level
-      kind: "clustersecretstore"
-      name: ""
-    refreshInterval: "1h" # Optional
-    target: # Optional
-      type: "Opaque"
-      creationPolicy: "Owner"
-      deletionPolicy: "Retain" # Delete | Retain | Merge - default is Retain
-    remoteRef: # Optional
-      conversionStrategy: "Default"
-      decodingStrategy: "None"
-      metadataPolicy: "None"
-    data:
-      - key: "" # name of the key in the generated secret
-        value: "" # uuid of the secret in bitwarden secrets manager
-        conversionStrategy: "Default" # Optional
-        decodingStrategy: "None" # Optional
-        metadataPolicy: "None" # Optional
+secrets: {}
+#  - name: "" # Name of the secret to be created
+#    labels: {} # Optional
+#    annotations: {} # Optional
+#    secretStoreRef: # Optional if set on the global level
+#      kind: "clustersecretstore"
+#      name: ""
+#    refreshInterval: "1h" # Optional
+#    target: # Optional
+#      type: "Opaque"
+#      creationPolicy: "Owner"
+#      deletionPolicy: "Retain" # Delete | Retain | Merge - default is Retain
+#    remoteRef: # Optional
+#      conversionStrategy: "Default"
+#      decodingStrategy: "None"
+#      metadataPolicy: "None"
+#    data:
+#      - key: "" # name of the key in the generated secret
+#        value: "" # uuid of the secret in bitwarden secrets manager
+#        conversionStrategy: "Default" # Optional
+#        decodingStrategy: "None" # Optional
+#        metadataPolicy: "None" # Optional
 
 
 resources: {} # Optional - global.labels and global.annotations will _not_ be applied to these resources!
