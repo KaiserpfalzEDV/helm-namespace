@@ -1,5 +1,5 @@
 {{- if not .Values.project }}
-{{- fail ".values.project must be set" }}
+{{- fail "project must be set" }}
 {{- end }}
 {{- if .Values.rbac.create -}}
 ---
