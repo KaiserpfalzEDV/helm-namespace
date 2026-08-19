@@ -39,7 +39,7 @@ No RBAC defined
 {{- if .Values.secrets }}
 Secrets created:
 {{- range .Values.secrets }}
-{{ .name }}: {{ len .items }} key(s)
+{{ .name }}: {{ len .data }} key(s)
 {{- end }}
 {{- else }}
 No secrets defined

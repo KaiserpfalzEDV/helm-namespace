@@ -10,10 +10,6 @@ metadata:
     {{- include "namespace.labels" $ | nindent 4 }}
     {{- if .Values.labels }}
     {{- toYaml .Values.labels | nindent 4 }}
-    {{- else }}
-    {{- if .Values.global.labels }}
-    {{- toYaml .Values.global.labels | nindent 4 }}
-    {{- end }}
     {{- end }}
     k8s.kaiserpfalz-edv.de/project: {{ .Values.project }}
     k8s.kaiserpfalz-edv.de/namespace: {{ .Release.Name }}

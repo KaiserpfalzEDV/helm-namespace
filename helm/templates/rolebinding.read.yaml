@@ -10,9 +10,6 @@ metadata:
   name: {{ include "namespace.fullname" $ }}-read
   labels:
     {{- include "namespace.labels" $ | nindent 4 }}
-    {{- if .Values.global.labels }}
-    {{- toYaml .Values.global.labels | nindent 4 }}
-    {{- end }}
   {{- if .Values.global.annotations }}
   annotations:
     {{- toYaml .Values.global.annotations | nindent 4 }}

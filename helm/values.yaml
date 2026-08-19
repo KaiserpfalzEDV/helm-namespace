@@ -9,6 +9,7 @@ global:
       name: "" # Optional if set on the secret level
     refreshInterval: "1h" # Optional
     target: # Optional
+      type: "Opaque"
       creationPolicy: "Owner"
       deletionPolicy: "Owner"
     remoteRef: # Optional
@@ -50,15 +51,16 @@ secrets:
       name: ""
     refreshInterval: "1h" # Optional
     target: # Optional
+      type: "Opaque"
       creationPolicy: "Owner"
       deletionPolicy: "Owner"
     remoteRef: # Optional
       conversionStrategy: "Default"
       decodingStrategy: "None"
       metadataPolicy: "None"
-    items:
-      - id: "" # uuid of the secret in bitwarden secrets manager
-        secretKey: "" # name of the key in the generated secret
+    data:
+      - key: "" # name of the key in the generated secret
+        value: "" # uuid of the secret in bitwarden secrets manager
         conversionStrategy: "Default" # Optional
         decodingStrategy: "None" # Optional
         metadataPolicy: "None" # Optional
