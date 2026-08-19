@@ -1,0 +1,69 @@
+---
+name: Publish Helm Chart
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v5
+        with:
+          version: "v3.16.1"
+
+      - name: Reconcile chart version with tag
+        run: |
+          set -euo pipefail
+          CHART_VERSION="$(grep -m1 '^version:' helm/Chart.yaml | awk '{print $2}')"
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+
+          COMPARISON="$(python3 .github/scripts/semver_cmp.py "${CHART_VERSION}" "${TAG_VERSION}")"
+
+          if [ "${COMPARISON}" = "eq" ]; then
+            echo "Chart.yaml version matches tag (${TAG_VERSION})"
+            exit 0
+          fi
+
+          if [ "${COMPARISON}" = "gt" ]; then
+            echo "::error::Chart.yaml version (${CHART_VERSION}) is newer than git tag (${TAG_VERSION}); refusing to downgrade"
+            exit 1
+          fi
+
+          echo "Bumping Chart.yaml version ${CHART_VERSION} -> ${TAG_VERSION}"
+          sed -i "s/^version: .*/version: ${TAG_VERSION}/" helm/Chart.yaml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add helm/Chart.yaml
+          git commit -m "chore: bump version to ${TAG_VERSION} [skip ci]"
+          git push origin "HEAD:refs/heads/${{ github.event.repository.default_branch }}"
+
+      - name: Lint chart
+        run: helm lint helm
+
+      - name: Package chart
+        run: helm package helm --destination .dist
+
+      - name: Log in to Quay.io
+        run: |
+          helm registry login quay.io \
+            --username "${{ secrets.QUAY_ORG_USER }}" \
+            --password "${{ secrets.QUAY_ORG_TOKEN }}"
+
+      - name: Push chart to Quay.io
+        run: |
+          set -euo pipefail
+          CHART_PACKAGE="$(ls .dist/*.tgz)"
+          helm push "${CHART_PACKAGE}" oci://quay.io/kaiserpfalzedv/helm

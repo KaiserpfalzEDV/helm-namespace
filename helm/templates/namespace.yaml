@@ -1,0 +1,41 @@
+{{- if not .Values.project }}
+{{- fail "project must be set" }}
+{{- end }}
+---
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    {{- include "namespace.labels" $ | nindent 4 }}
+    {{- if .Values.labels }}
+    {{- toYaml .Values.labels | nindent 4 }}
+    {{- else }}
+    {{- if .Values.global.labels }}
+    {{- toYaml .Values.global.labels | nindent 4 }}
+    {{- end }}
+    {{- end }}
+    k8s.kaiserpfalz-edv.de/project: {{ .Values.project }}
+    k8s.kaiserpfalz-edv.de/namespace: {{ .Release.Name }}
+    {{- if .Values.owner }}
+    k8s.kaiserpfalz-edv.de/owner: {{ .Values.owner | join "," }}
+    {{- else }}
+    k8s.kaiserpfalz-edv.de/owner: {{ printf "oidc:%s-admin" .Values.project }}
+    {{- end }}
+    {{- if .Values.podSecurity }}
+    {{- range $mode := list "enforce" "warn" "audit" }}
+    {{- with (index $.Values.podSecurity $mode) }}
+    {{- if not (and .level .version) }}
+    {{- fail (printf "podSecurity.%s.level and podSecurity.%s.version must be set" $mode $mode) }}
+    {{- end }}
+    pod-security.kubernetes.io/{{ $mode }}: {{ .level }}
+    pod-security.kubernetes.io/{{ $mode }}-version: {{ .version }}
+    {{- end }}
+    {{- end }}
+    {{- end }}
+  {{- if (or .Values.annotations .Values.global.annotations) }}
+  annotations:
+    {{- toYaml .Values.annotations | nindent 4 }}
+    {{- toYaml .Values.global.annotations | nindent 4 }}
+  {{- end }}
+spec: {}

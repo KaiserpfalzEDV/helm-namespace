@@ -1,0 +1,19 @@
+---
+apiVersion: v2
+name: namespace
+type: application
+version: 1.0.0-alpha.1 # SemVer 2.0.0, must start with a digit (no leading "v")
+appVersion: "1.36.0"
+
+description: |
+  A Helm chart to create namespaces with default resources ready to use.
+
+  Changelog
+  =========
+  
+  Version 1.0.0 - 2026-08-19
+  --------------------------
+  FEATURES:
+  * Added support for creating namespaces.
+  * Creating Secrets via ESO operator.
+  * Creating configurable resources.

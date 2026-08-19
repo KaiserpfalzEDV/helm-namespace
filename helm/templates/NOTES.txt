@@ -1,0 +1,56 @@
+Namespace created successfully.
+
+Name   : {{ .Release.Name }}
+Project: {{ .Values.project }}
+
+Owner:
+{{- if .Values.owner }}
+{{ .Values.owner }}
+{{- else }}
+{{ printf "oidc:%s-admin" .Values.project }}
+{{- end }}
+
+{{- if .Values.rbac.create }}
+Admins:
+{{- if .Values.rbac.admin }}
+{{ toYaml .Values.rbac.admin }}
+{{- else }}
+{{ printf "oidc:%s-admin" .Values.project }}
+{{- end }}
+
+Editors:
+{{- if .Values.rbac.edit }}
+{{ toYaml .Values.rbac.edit }}
+{{- else }}
+{{ printf "oidc:%s-edit" .Values.project }}
+{{- end }}
+
+Viewers:
+{{- if .Values.rbac.view }}
+{{ toYaml .Values.rbac.view }}
+{{- else }}
+{{ printf "oidc:%s-view" .Values.project }}
+{{- end }}
+{{- else }}
+No RBAC defined
+{{- end }}
+
+
+{{- if .Values.secrets }}
+Secrets created:
+{{- range .Values.secrets }}
+{{ .name }}: {{ len .items }} key(s)
+{{- end }}
+{{- else }}
+No secrets defined
+{{- end }}
+
+
+{{- if .Values.resources }}
+Resources:
+{{- range .Values.resources }}
+{{ .kind }}: {{ .metadata.name }}
+{{- else }}
+No resources defined
+{{- end }}
+{{- end }}

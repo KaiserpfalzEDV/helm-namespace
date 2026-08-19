@@ -1,0 +1,75 @@
+---
+global:
+  labels: {} # Optional
+  annotations: {} # Optional
+
+  eso:
+    secretStoreRef:
+      kind: "clustersecretstore" # Optional
+      name: "" # Optional if set on the secret level
+    refreshInterval: "1h" # Optional
+    target: # Optional
+      creationPolicy: "Owner"
+      deletionPolicy: "Owner"
+    remoteRef: # Optional
+      conversionStrategy: "Default"
+      decodingStrategy: "None"
+      metadataPolicy: "None"
+
+nameOverride: ""
+fullnameOverride: ""
+
+project: "" # The project name this belongs to.
+owner: [] # Optional - will be oidc:<project>-admin if not set
+rbac:
+  create: true # if false, no RBAC resources will be created
+  admin: [] # Optional - will be oidc:<project>-admin if not set
+  edit: [] # Optional - will be oidc:<project>-writer if not set
+  read: [] # Optional - will be oidc:<project>-reader if not set
+
+labels: {}
+annotations: {}
+
+podSecurity:
+  enforce:
+    level: "restricted" # <privileged|baseline|restricted> - default is restricted
+    version: "latest" # Optional - default is latest
+  warn:
+    level: "privileged" # <privileged|baseline|restricted> - default is privileged
+    version: "latest" # Optional - default is latest
+  audit:
+    level: "baseline" # <privileged|baseline|restricted> - default is baseline
+    version: "latest" # Optional - default is latest
+
+secrets:
+  - name: "" # Name of the secret to be created
+    labels: {} # Optional
+    annotations: {} # Optional
+    secretStoreRef: # Optional if set on the global level
+      kind: "clustersecretstore"
+      name: ""
+    refreshInterval: "1h" # Optional
+    target: # Optional
+      creationPolicy: "Owner"
+      deletionPolicy: "Owner"
+    remoteRef: # Optional
+      conversionStrategy: "Default"
+      decodingStrategy: "None"
+      metadataPolicy: "None"
+    items:
+      - id: "" # uuid of the secret in bitwarden secrets manager
+        secretKey: "" # name of the key in the generated secret
+        conversionStrategy: "Default" # Optional
+        decodingStrategy: "None" # Optional
+        metadataPolicy: "None" # Optional
+
+
+resources: {} # Optional - global.labels and global.annotations will _not_ be applied to these resources!
+#  - kind: ""
+#    apiVersion: ""
+#    metadata:
+#      name: ""
+#      namespace: ""
+#      labels: {}
+#      annotations: {}
+#    spec: {}
